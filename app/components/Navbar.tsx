@@ -95,9 +95,11 @@ export default function Navbar() {
     {
       label: currentLanguage.header_services,
       dropdown: [
-        { href: `${langRoute}${Routes.ROBOTICS}`, label: currentLanguage.header_services_selection_1 },
+        { href: `${langRoute}${Routes.PHYSICAL_AI}`, label: 'Physical AI' },
+        // { href: `${langRoute}${Routes.ROBOTICS}`, label: currentLanguage.header_services_selection_1 },
         { href: `${langRoute}${Routes.DIGITIZE_RECORDS}`, label: currentLanguage.header_services_selection_2 },
         { href: `${langRoute}${Routes.MANUFACTURING_OPERATION}`, label: currentLanguage.header_services_selection_3 },
+        // { href: `${langRoute}${Routes.SERVICES}`, label: 'All services' },
       ],
     },
 

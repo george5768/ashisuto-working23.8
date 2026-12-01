@@ -109,9 +109,11 @@ export default function Footer() {
   ];
 
   const services = [
+    { href: Routes.PHYSICAL_AI,             label: 'Physical AI' },
     { href: Routes.ROBOTICS,                label: currentLanguage.header_services_selection_1 },
     { href: Routes.DIGITIZE_RECORDS,        label: currentLanguage.header_services_selection_2 },
     { href: Routes.MANUFACTURING_OPERATION, label: currentLanguage.header_services_selection_3 },
+    { href: Routes.SERVICES,                label: 'All services' },
   ];
 
   const company = [

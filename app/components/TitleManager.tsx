@@ -31,9 +31,11 @@ export default function TitleManager() {
       [Routes.AI_APPLICATION_CUSTOMIZE]:    currentLanguage.page_tab_title_ai_application_customize,
       [Routes.CYBER_SECURITY]:              currentLanguage.page_tab_title_cyber_security,
       [Routes.ROBOTICS]:                    currentLanguage.page_tab_title_robotics,
+      [Routes.PHYSICAL_AI]:                 'Physical AI',
       [Routes.DIGITIZE_RECORDS]:            currentLanguage.page_tab_title_digitize_records,
       [Routes.MANUFACTURING_OPERATION]:     currentLanguage.page_tab_title_manufacturing_operation,
       [Routes.AWS]:                         currentLanguage.page_tab_title_aws,
+      [Routes.SERVICES]:                    'Services',
     };
 
     const name = PAGE_NAMES[pagePath];

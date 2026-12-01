@@ -15,6 +15,8 @@ enum Routes {
     HOME = "/",
     ABOUT = "/about",
     AWS = "/aws",
+    SERVICES = "/services",
+    PHYSICAL_AI = "/physical-ai",
     PARTNERS = "/partners",
     GALLERY = "/gallery",
     CONTACT = "/contact",
