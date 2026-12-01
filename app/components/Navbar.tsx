@@ -77,7 +77,7 @@ export default function Navbar() {
     const hasActiveChild = openItem?.dropdown?.some((sub) => sub.href === pathname);
     if (!hasActiveChild) setOpenDropdown(null);
     // navItems is recomputed each render; reading at transition-time is intentional
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps  
   }, [mobileOpen]);
 
   const navItems = [
@@ -107,7 +107,7 @@ export default function Navbar() {
     // { href: `${langRoute}${Routes.PARTNERS}`, label: currentLanguage.header_partners },
     { href: `${langRoute}${Routes.GALLERY}`, label: currentLanguage.header_gallery },
     { href: `${langRoute}${Routes.CONTACT}`, label: currentLanguage.header_contact },
-  ];
+  ]; 
 
   const menuVariants: Variants = {
     // 1. Starts as a tiny point at the top-right
