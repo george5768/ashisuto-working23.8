@@ -36,6 +36,7 @@ export default function TitleManager() {
       [Routes.MANUFACTURING_OPERATION]:     currentLanguage.page_tab_title_manufacturing_operation,
       [Routes.AWS]:                         currentLanguage.page_tab_title_aws,
       [Routes.SERVICES]:                    'Services',
+      [Routes.SOLUTIONS]:                   'Solutions',
     };
 
     const name = PAGE_NAMES[pagePath];

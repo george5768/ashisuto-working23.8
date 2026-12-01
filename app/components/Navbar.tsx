@@ -90,6 +90,8 @@ export default function Navbar() {
         { href: `${langRoute}${Routes.DOC_KITA}`, label: currentLanguage.header_solutions_selection_2 },
         { href: `${langRoute}${Routes.AI_APPLICATION_CUSTOMIZE}`, label: currentLanguage.header_solutions_selection_3 },
         { href: `${langRoute}${Routes.CYBER_SECURITY}`, label: currentLanguage.header_solutions_selection_4 },
+        { href: 'https://find.ashisuto-tech.com/', label: 'FIND' },
+        // { href: `${langRoute}${Routes.SOLUTIONS}`, label: 'All solutions' },
       ],
     },
     {
@@ -205,7 +207,7 @@ export default function Navbar() {
                   key={item.label}
                   className="relative"
                   onMouseEnter={() => item.dropdown && setOpenDropdown(item.label)}
-                  onMouseLeave={() => item.dropdown && setOpenDropdown(null)}
+                  onMouseLeave={() => item.dropdown && setOpenDropdown(null)} 
                 >
                   {item.dropdown ? (
                     <>
@@ -237,6 +239,8 @@ export default function Navbar() {
                                 <Link
                                   key={sub.href}
                                   href={sub.href}
+                                  target={sub.href.startsWith('http') ? '_blank' : undefined}
+                                  rel={sub.href.startsWith('http') ? 'noreferrer' : undefined}
                                   onClick={() => setOpenDropdown(null)}
                                   className={`flex items-center pl-10 pr-6 py-3 text-sm font-bold uppercase tracking-wider transition-colors cursor-pointer border-l-4 ${
                                     pathname === sub.href
@@ -377,6 +381,8 @@ export default function Navbar() {
                                     <Link
                                       key={sub.href}
                                       href={sub.href}
+                                      target={sub.href.startsWith('http') ? '_blank' : undefined}
+                                      rel={sub.href.startsWith('http') ? 'noreferrer' : undefined}
                                       onClick={() => {
                                         setOpenDropdown(null);
                                         setMobileOpen(false);

@@ -37,7 +37,7 @@ function NavLinks({ links, langRoute }: { links: { href: string; label: string }
       {links.map(({ href, label }) => (
         <li key={href} className="group cursor-pointer">
           <Link
-            href={langRoute + href}
+            href={href.startsWith('http') ? href : langRoute + href}
             className="text-sm text-gray-400 group-hover:text-orange-400 group-hover:translate-x-0.5 transition-all duration-200 block w-full cursor-pointer"
           >
             {label}
@@ -106,6 +106,8 @@ export default function Footer() {
     { href: Routes.DOC_KITA,                   label: currentLanguage.header_solutions_selection_2 },
     { href: Routes.AI_APPLICATION_CUSTOMIZE,   label: currentLanguage.header_solutions_selection_3 },
     { href: Routes.CYBER_SECURITY,             label: currentLanguage.header_solutions_selection_4 },
+    { href: 'https://find.ashisuto-tech.com/', label: 'FIND' },
+    { href: Routes.SOLUTIONS, label: 'All solutions' },
   ];
 
   const services = [
