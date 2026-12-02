@@ -1,10 +1,6 @@
-import PhysicalAiPage from '@/app/components/PhysicalAiPage';
+import ReferencePage from '@/app/components/ReferencePage';
 
-export default async function PhysicalAiRoute({
-  params,
-}: {
-  params: Promise<{ language: string }>;
-}) {
+export default async function Page({ params }: { params: Promise<{ language: string }> }) {
   const { language } = await params;
-  return <PhysicalAiPage language={language} />;
+  return <ReferencePage name="physical-ai" language={language} />;
 }
