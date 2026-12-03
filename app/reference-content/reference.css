@@ -409,6 +409,8 @@
 .reference-example .dt-shot .bar{display:flex;gap:6px;padding:10px 14px;background:#151a23}.reference-example .dt-shot .bar i{width:10px;height:10px;border-radius:50%;background:#3a4252}
 .reference-example .dt-shot img{display:block;width:100%;height:auto}
 .reference-example .dt-shot-cap{font-size:13.5px;color:#a9b4c7;margin-top:12px;text-align:center}
+.reference-example .ac-video{min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.18);border-radius:18px;background:#0b1220;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.reference-example .ac-video video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#0b1220}
 .reference-example .dt-kpis{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin-top:34px;border-top:1px solid rgba(255,255,255,.16);padding-top:22px}
 .reference-example .dt-kpis div{padding:0 28px;border-left:1px solid rgba(255,255,255,.16)}.reference-example .dt-kpis div:first-child{padding-left:0;border-left:0}
 .reference-example .dt-kpis b{display:block;font-size:28px;line-height:1.1;color:#fff}.reference-example .dt-kpis span{font-size:14.5px;color:#a9b4c7}

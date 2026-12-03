@@ -99,7 +99,7 @@ export default function Navbar() {
       dropdown: [
         { href: `${langRoute}${Routes.PHYSICAL_AI}`, label: 'Physical AI' },
         // { href: `${langRoute}${Routes.ROBOTICS}`, label: currentLanguage.header_services_selection_1 },
-        { href: `${langRoute}${Routes.DIGITIZE_RECORDS}`, label: currentLanguage.header_services_selection_2 },
+        // { href: `${langRoute}${Routes.DIGITIZE_RECORDS}`, label: currentLanguage.header_services_selection_2 },
         { href: `${langRoute}${Routes.MANUFACTURING_OPERATION}`, label: currentLanguage.header_services_selection_3 },
         // { href: `${langRoute}${Routes.SERVICES}`, label: 'All services' },
       ],
@@ -148,7 +148,7 @@ export default function Navbar() {
     mobileOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 },
   ];
 
-  /**
+  /** 
    * Shared spring-animated underline for top-level nav items.
    * Uses layoutId so the orange bar slides between active items.
    */

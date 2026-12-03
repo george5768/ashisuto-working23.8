@@ -1,5 +1,6 @@
 import pages from '@/app/reference-content/pages.json';
 import '@/app/reference-content/reference.css';
+import ReferencePageContent from '@/app/components/ReferencePageContent';
 
 type ReferencePageName = keyof typeof pages;
 
@@ -20,6 +21,19 @@ const sectionAliases: Partial<Record<ReferencePageName, Record<string, string>>>
   dockita: { signature: 'signature-approval' },
   'secure-port-access': { how: 'how-it-works' },
   'ai-application-customization': { build: 'see-understand-act' },
+};
+
+const heroVideos: Partial<Record<ReferencePageName, { src: string; label: string;  }>> = {
+  'physical-ai': {
+    src: '/videos/16389256_3840_2160_25fps_detections.mp4',
+    label: 'Physical AI drone inspection video',
+    
+  },
+  'ai-application-customization': {
+    src: '/videos/135892-764370835_medium_detections.mp4',
+    label: 'AI application customization video',
+     
+  },
 };
 
 export default function ReferencePage({
@@ -51,6 +65,22 @@ export default function ReferencePage({
     return `${attribute}="/${language}${route}"`;
   });
 
+  const heroVideo = heroVideos[name];
+  if (heroVideo) {
+    const visualStart = html.indexOf('<div class="ac-vis"');
+    const captionStart = html.indexOf('<p class="dt-shot-cap">Illustrative example:', visualStart);
+    const captionEnd = html.indexOf('</p>', captionStart);
+    const visualEnd = html.indexOf('</div>', captionEnd);
+
+    if (visualStart < 0 || captionStart < 0 || captionEnd < 0 || visualEnd < 0) {
+      throw new Error(`Could not find the expected hero illustration on ${name}`);
+    }
+
+    const video = `<div class="ac-vis ac-video"><video autoplay muted loop playsinline preload="auto" aria-label="${heroVideo.label}"><source src="${heroVideo.src}" type="video/mp4"></video></div>`;
+
+    html = `${html.slice(0, visualStart)}${video}${html.slice(visualEnd + '</div>'.length)}`;
+  }
+
   for (const [id, alias] of Object.entries(sectionAliases[name] ?? {})) {
     html = html.replace(`id="${id}"`, `id="${id}" data-legacy-anchor="${alias}"`);
     html = html.replace(
@@ -59,10 +89,5 @@ export default function ReferencePage({
     );
   }
 
-  return (
-    <main
-      className="reference-example dt-page"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
-  );
+  return <ReferencePageContent html={html} />;
 }
