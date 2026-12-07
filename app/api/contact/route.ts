@@ -5,6 +5,7 @@ export async function POST(req: Request) {
   const apiKey = process.env.RESEND_API_KEY;
 
   if (!apiKey) {
+    console.error('Contact email failed: RESEND_API_KEY is not configured');
     return NextResponse.json({ error: 'Missing API key' }, { status: 500 });
   }
 
@@ -17,7 +18,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    const data = await resend.emails.send({
+    const result = await resend.emails.send({
       from: 'updates <contact@updates.ashisuto-tech.com>', // must match your verified domain
       to: ['ashisutoglobal@ashisuto-global.com'],
       subject: 'New Contact Form Submission',
@@ -31,7 +32,12 @@ export async function POST(req: Request) {
       `
     })
 
-    return NextResponse.json({ success: true, data })
+    if (result.error) {
+      console.error('Resend error:', result.error)
+      return NextResponse.json({ error: 'Failed to send email' }, { status: 500 })
+    }
+
+    return NextResponse.json({ success: true, data: result })
   } catch (error) {
     console.error('Resend error:', error)
     return NextResponse.json({ error: 'Failed to send email' }, { status: 500 })
